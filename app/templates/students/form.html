@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Student{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>{{ action }} Student</h2>
+
+  <form method="POST">
+
+    <div class="form-group">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name"
+             value="{{ student.name if student else '' }}"
+             placeholder="e.g. Jane Doe" required />
+    </div>
+
+    <div class="form-group">
+      <label for="subject">Subject</label>
+      <input type="text" id="subject" name="subject"
+             value="{{ student.subject if student else '' }}"
+             placeholder="e.g. Physics" required />
+    </div>
+
+    <div class="form-group">
+      <label for="grade">Grade</label>
+      <select id="grade" name="grade" required>
+        <option value="">-- Select grade --</option>
+        {% for g in ["A", "B", "C", "D", "F"] %}
+          <option value="{{ g }}" {{ "selected" if student and student.grade == g }}>{{ g }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">
+        {{ "Update" if student else "Save" }} Student
+      </button>
+      <a href="{{ url_for('students.index') }}" class="btn btn-secondary">Cancel</a>
+    </div>
+
+  </form>
+</div>
+{% endblock %}

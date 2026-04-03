@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}All Students{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Students <span class="badge">{{ students|length }}</span></h2>
+  <a href="{{ url_for('students.add') }}" class="btn btn-primary">+ Add Student</a>
+</div>
+
+{% if students %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Subject</th>
+        <th>Grade</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in students %}
+      <tr>
+        <td>{{ s.id }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.subject }}</td>
+        <td><span class="grade grade-{{ s.grade }}">{{ s.grade }}</span></td>
+        <td class="actions">
+          <a href="{{ url_for('students.edit', student_id=s.id) }}" class="btn btn-edit">Edit</a>
+
+          {# DELETE uses a POST form to avoid accidental deletions via URL #}
+          <form method="POST" action="{{ url_for('students.delete', student_id=s.id) }}"
+                onsubmit="return confirm('Delete {{ s.name }}?')">
+            <button type="submit" class="btn btn-delete">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+  <p class="empty">No students yet. <a href="{{ url_for('students.add') }}">Add one!</a></p>
+{% endif %}
+{% endblock %}
